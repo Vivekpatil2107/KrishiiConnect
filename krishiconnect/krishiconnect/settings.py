@@ -63,7 +63,7 @@ ROOT_URLCONF = 'krishiconnect.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': ['templates'],
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -154,3 +154,15 @@ RAZORPAY_WEBHOOK_SECRET = os.environ.get('RAZORPAY_WEBHOOK_SECRET')
 
 # N8N Chatbot Configuration
 N8N_WEBHOOK_URL = 'YOUR_N8N_WEBHOOK_URL_HERE'  # Replace with your actual n8n webhook URL
+
+
+
+# Data.gov API Configuration
+DATA_GOV_API_KEY = os.environ.get('DATA_GOV_API_KEY', '')
+
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
